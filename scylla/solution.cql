@@ -1,13 +1,14 @@
--- TODO: Implementation
--- №1
+
 CREATE TABLE posts_by_user (
   user_id INT,
   created_at TIMESTAMP,
   post_id INT,
   content TEXT,
-  PRIMARY KEY (user_id, created_at)
-) WITH CLUSTERING ORDER BY (created_at DESC);
+  username TEXT,
+  PRIMARY KEY (user_id, created_at, post_id)
+) WITH CLUSTERING ORDER BY (created_at DESC, post_id DESC)
 
+-- №1
 SELECT post_id, content, created_at
 FROM posts_by_user
 WHERE user_id = ?;
@@ -18,17 +19,16 @@ CREATE TABLE posts_by_user_with_username (
   created_at TIMESTAMP,
   post_id INT,
   content TEXT,
-  username TEXT,
+
   PRIMARY KEY (user_id, created_at)
 ) WITH CLUSTERING ORDER BY (created_at DESC);
 
 SELECT post_id, content, created_at, username
-FROM posts_by_user_with_username
+FROM posts_by_user
 WHERE user_id = ?
 LIMIT 1;
 
 -- №3
--- Используем таблицу из №1
 SELECT post_id, content, created_at
 FROM posts_by_user
 WHERE user_id = ?
@@ -42,8 +42,8 @@ CREATE TABLE posts_by_topic_day (
   post_id INT,
   user_id INT,
   username TEXT,
-  PRIMARY KEY ((topic_id, day), created_at)
-) WITH CLUSTERING ORDER BY (created_at DESC);
+  PRIMARY KEY ((topic_id, day), created_at, post_id)
+) WITH CLUSTERING ORDER BY (created_at DESC, post_id DESC);
 
 SELECT user_id, username, post_id, created_at
 FROM posts_by_topic_day
